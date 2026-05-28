@@ -3,8 +3,8 @@
 We want to have a podman container with a REST API that does a few things:
 1. request images from the acquisition camera
 2. process those images to determine a pointing error
-3. send a command to TCS to fix the pointing error
-
+3. return a pointing offset
+4. This should ultimately be configurable using a text file
 
 # Discrete chunks of work to be done
 

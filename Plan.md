@@ -14,6 +14,8 @@ We want to have a podman container with a REST API that does a few things:
 ## REST API (pretty easy, can wait)
 Need endpoints for:
 * triggering this whole thing (probably want to be able to specify how many frames to coadd)
+* provide (or look up from TCS) star brightness to inform how many images to acquire
+* Or maybe just auto-exposure
 * calibration
    * ra/dec
    * cass ring angle - complication for later

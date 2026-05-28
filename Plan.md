@@ -18,7 +18,24 @@ Need endpoints for:
    * ra/dec
    * cass ring angle - complication for later
 
-## AutAq python script to actually do this
+## AutAq python script to actually do this - spend most of our time here
 1. request images from the acquisition camera
 2. process those images to determine a pointing error
 3. send a command to TCS to fix the pointing error
+
+### Data simulation
+
+#### Must simulate
+* fpa size (nrows x ncols)
+* fpa pixel binning
+* different sized "stars" -> simulates different amounts of turbulence
+* random motion of star
+* how many frames to produce
+* stars with different brightness
+* star moving around from frame to frame
+* blobs as gaussian (https://andykee.github.io/prtools/generated/prtools.gauss.html)
+
+#### Things that will add reality to the simulation
+* optical propagation through turbulent phase screen
+* trying to predict realistic radiometry
+

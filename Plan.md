@@ -13,7 +13,7 @@ We want to have a podman container with a REST API that does a few things:
 
 ## REST API (pretty easy, can wait)
 Need endpoints for:
-* triggering this whole thing
+* triggering this whole thing (probably want to be able to specify how many frames to coadd)
 * calibration
    * ra/dec
    * cass ring angle - complication for later
@@ -39,3 +39,20 @@ Need endpoints for:
 * optical propagation through turbulent phase screen
 * trying to predict realistic radiometry
 
+### Data processing algorithm (autaq)
+* Python script that ingests some number of images
+* Does some level of image processing?
+* Coadd
+* Computes centroid
+* Calculates dRA and dDec values
+* So we need a Starlink finder? - should at least do calc to see how quickly one would pass through FoV
+
+### Calibration
+* Refine calibration plan
+* Get design FPA to sky mapping from Jenny or Kent
+* Poke the telescope by some known amount
+* Calculate resulting centroid motion
+* Do this for a couple of cass ring angle positions
+   * Make slightly modified version of data simulator script that allows us to generate simulated data with a known FPA to sky sensitivty
+   * Use this new simulator to generate simulated calibration data
+   * Evaluate our ability to compute the FPA to sky sensitivity

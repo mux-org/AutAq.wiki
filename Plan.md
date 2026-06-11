@@ -32,14 +32,18 @@ Need endpoints for:
 * fpa pixel binning
 * different sized "stars" -> simulates different amounts of turbulence
 * random motion of star
+   * small drift (already done)
+   * jitter about a center point
+      * specify star center in frame
+      * amount of jitter (random deviation from center frame-by-frame)
 * how many frames to produce
 * stars with different brightness
-* star moving around from frame to frame
 * blobs as gaussian (https://andykee.github.io/prtools/generated/prtools.gauss.html)
 
 #### Things that will add reality to the simulation
 * optical propagation through turbulent phase screen
 * trying to predict realistic radiometry
+* "jitter" statistics evolve over time
 
 ### Data processing algorithm (autaq)
 * Python script that ingests some number of images

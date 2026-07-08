@@ -1,4 +1,4 @@
-## Instructions for standing up a basic dev environment:
+## Instructions for building a basic dev environment:
 
 1. Install podman and configure a new podman machine (if on Windows or MacOS)
 2. Clone the palmtcs, palmtcs-sim, tcspy, and palmcao repositories
@@ -25,3 +25,4 @@ Inside the palmcao/client directory:
 
 `podman build -f Dockerfile -t palmcao --platform linux/amd64 --no-cache .`
 
+## Instructions for starting the basic dev environment:

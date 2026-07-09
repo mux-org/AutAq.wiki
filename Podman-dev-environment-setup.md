@@ -26,3 +26,21 @@ Inside the palmcao/client directory:
 `podman build -f Dockerfile -t palmcao --platform linux/amd64 --no-cache .`
 
 ## Instructions for starting the basic dev environment:
+
+Make a new pod to handle networking. Note: this only needs to be done once!
+
+`podman pod create --name palmcao_pod -p 40000-40500:40000-40500 -p 8080:8080`
+
+Start palmtcs-sim on port 40500:
+
+`podman run -d --rm --pod palmcao_pod --name palmtcs-sim -e "PORT=40500" palmtcs-sim`
+
+Start palmtcs on port 40000:
+
+`podman run -d --rm --pod palmcao_pod --name palmtcs -e "PORT=40000" -e "TCS_HOST=0.0.0.0" -e "TCS_PORT=40500" palmtcs`
+
+Start palmcao UI on port 8080:
+
+`podman run -d --rm --pod palmcao_pod --name palmcao -v ~/Dev/mux-org/palmcao/config/palmcao.yaml:/app/config.yaml palmcao`
+
+**NOTE** AK to come up with a better config file here that only depends on TCS
